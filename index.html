@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@100..800&family=Fira+Code:wght@300..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Tiro+Bangla:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@100..800&family=Fira+Code:wght@300..700&family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Tiro+Bangla:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .undercover {
+      display: none;
+    }
+    .active-btn{
+      background: #422AD5;
+      color: white;
+    }
+  </style>
+  <title>ENGLISH JANALA</title>
+</head>
+
+<body class="font-[Poppins] bg-gray-100 overflow-x-hidden">
+  <!-- Navbar section -->
+  <div class="navbar bg-gray-200 shadow-sm lg:px-10 undercover fixed top-0 z-10" id="nav-bar">
+    <div class="navbar-start">
+      <h1>English</h1>
+      <img src="./assets/logo.png" alt="">
+      <h1 class="font-[Hind_Siliguri]">জানালা</h1>
+    </div>
+    <div class="navbar-end flex gap-3 items-center">
+      <a href="#faq-section" class="btn btn-outline text-[#422AD5] hover:bg-[#422AD5] hover:text-white"><i
+          class="fa-solid fa-circle-question"></i>FAQ</a>
+      <a href="#learn-section" class="btn btn-outline text-[#422AD5] hover:bg-[#422AD5] hover:text-white"><i
+          class="fa-solid fa-book-open"></i>Learn</a>
+      <a class="btn btn-outline text-[#422AD5] hover:bg-[#422AD5] hover:text-white" onclick="logOut()"><i
+          class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a>
+    </div>
+  </div>
+  <!-- Hero Section -->
+  <div class="hero min-h-screen bg-gray-100">
+    <div class="hero-content flex-col lg:flex-row-reverse lg:justify-between lg:gap-70 mx-auto">
+      <img src="./assets/hero-student.png" class="max-w-lg rounded-lg" />
+      <div class="flex flex-col gap-4">
+        <h1 class="text-4xl font-bold"><span class="text-sky-500">English</span> is Easy!!</h1>
+        <p class="py-2 font-[Hind_Siliguri] text-[12px] text-gray-700">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি
+          যদি নতুন হন অথবা<br>আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons
+          আপনাকে নিয়ে<br>যাবে অন্য একটি Level এ</p>
+        <div class="flex flex-col gap-4">
+          <input type="text" placeholder="Enter Your Name" class="input" id="enter-name" />
+          <input type="password" placeholder="Enter password" class="input" id="enter-password" />
+          <button id="get-started" class="btn btn-primary w-30" onclick="getStarted()">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Learn Vocabulary -->
+  <div class="bg-gray-100 flex flex-col gap-8 justify-center items-center undercover" id="learn-section">
+    <h2 class="text-2xl font-bold"><span class="text-sky-500">Let's</span> Learn Vocabularies</h2>
+    <!-- All lesson buttons -->
+    <div id="lesson-container" class="flex justify-center items-center gap-4"></div>
+    <!-- spinner -->
+    <div id="spinner" class="spinner hidden">
+      <span class="loading loading-ball loading-xs"></span>
+      <span class="loading loading-ball loading-sm"></span>
+      <span class="loading loading-ball loading-md"></span>
+      <span class="loading loading-ball loading-lg"></span>
+      <span class="loading loading-ball loading-xl"></span>
+    </div>
+
+
+    <!-- all words container -->
+    <div id="words-container"
+      class="grid grid-cols-3 mx-w-full items-center justify-center gap-6 card-body bg-gray-200 py-10 rounded-lg px-8">
+      <div class="col-span-3 flex flex-col justify-center items-center py-4 lg:w-300 mx-auto px-6">
+        <small class="font-[Hind_Siliguri] mb-4">আপনি এখনো কোন Lesson Select করেন নি</small>
+        <h3 class="text-2xl font-[Hind_Siliguri]">একটি Lesson Select করুন</h3>
+      </div>
+    </div>
+  </div>
+  <!-- word details -->
+  <dialog id="word-details" class="modal rounded-lg">
+    <div class="modal-box">
+      <div id="word-container">
+      </div>
+      <div class="modal-action flex justify-start items-start">
+        <form method="dialog">
+          <button class="btn bg-[#422AD5] text-white">Complete Learning</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+  <!-- FAQ section -->
+  <div class="p-10 mx-auto w-5/6 undercover" id="faq-section">
+    <h2 class="text-2xl text-center font-bold mb-5"><span class="text-sky-500">Frequently</span> Asked Question</h2>
+    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+      <input type="radio" name="my-accordion-3" checked="checked" />
+      <div class="collapse-title font-semibold">What are the difference between var, let, and const in javascript?</div>
+      <div class="collapse-content text-sm text-gray-500">In JavaScript, var, let, and const are used for variable
+        declaration, but they differ in scope, hoisting, and
+        mutability. var is function-scoped, hoisted with an initial value of undefined, and allows re-declaration and
+        reassignment. However, it can lead to issues due to its lack of block scope. let is block-scoped, hoisted but
+        not
+        initialized, preventing access before declaration. It allows reassignment but not re-declaration in the same
+        scope.
+        const is also block-scoped and hoisted but must be initialized at the time of declaration. It cannot be
+        reassigned,
+        though objects and arrays declared with const can have their contents modified. To write safer and more
+        predictable
+        code, let should be used for variables that change, while const is recommended for values that remain constant
+      </div>
+    </div>
+    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+      <input type="radio" name="my-accordion-3" />
+      <div class="collapse-title font-semibold">What are the difference between map(), forEach(), and filter()?</div>
+      <div class="collapse-content text-sm text-gray-500">In JavaScript, map(), forEach(), and filter() are array
+        methods used for iteration, but they serve distinct purposes.
+        The map() method creates a new array by applying a function to each element, making it useful for transforming
+        data
+        without modifying the original array. On the other hand, forEach() executes a function on each element but does
+        not
+        return a new array, making it suitable for performing side effects such as logging. Lastly, filter() returns a
+        new array
+        containing only elements that meet a specified condition, making it ideal for extracting specific data. While
+        map() and
+        filter() return new arrays, forEach() does not, making it best suited for operations that do not require a
+        modified
+        array.</div>
+    </div>
+    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+      <input type="radio" name="my-accordion-3" />
+      <div class="collapse-title font-semibold">Explain arrow functions and how they are different from regular
+        functions?</div>
+      <div class="collapse-content text-sm text-gray-500">Arrow functions in JavaScript provide a more concise syntax
+        for writing functions. Unlike regular functions, arrow
+        functions do not have their own this context; instead, they inherit this from their surrounding scope, making
+        them
+        useful for callbacks and object methods where maintaining this is important. Additionally, arrow functions
+        cannot be
+        used as constructors and do not have the arguments object. Their syntax is shorter, especially for
+        single-expression
+        functions where curly braces and the return keyword can be omitted. While regular functions are more flexible
+        and
+        suitable for methods requiring their own this, arrow functions offer cleaner, more readable code for simple
+        operations.</div>
+    </div>
+    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+      <input type="radio" name="my-accordion-3" checked="checked" />
+      <div class="collapse-title font-semibold">How JavaScript Promises work?</div>
+      <div class="collapse-content text-sm text-gray-500">JavaScript Promises handle asynchronous operations by
+        representing a value that might be available now, later, or never.
+        A Promise has three states: pending (initial state), fulfilled (resolved successfully), or rejected (failed).A
+        Promise is created using the new Promise() constructor, which takes a function with two parameters: resolve (for
+        success) and reject (for failure).</div>
+    </div>
+    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+      <input type="radio" name="my-accordion-3" checked="checked" />
+      <div class="collapse-title font-semibold">How closures work in JavaScript?</div>
+      <div class="collapse-content text-sm text-gray-500">In JavaScript, a closure is created when a function retains
+        access to variables from its outer scope, even after that
+        scope has finished executing. Closures allow functions to "remember" the environment in which they were created,
+        making them useful for data encapsulation and function factories.</div>
+    </div>
+  </div>
+  <!-- footer section -->
+  <hr class="text-red-200 ">
+  <footer class="flex justify-between items-center w-5/6 mx-auto py-5 undercover" id="footer-section">
+    <div>
+      <div class="flex items-center">
+        <h1>English</h1>
+        <img src="./assets/logo.png" alt="">
+        <h1 class="font-[Hind_Siliguri]">জানালা</h1>
+      </div>
+      <h1 class="font-[Hind_Siliguri] text-sm">ইংরেজি শিখুন সহজে</h1>
+      <p class="text-[10px]">Providing ED-Tech Applications since 2025</p>
+    </div>
+    <div class="flex flex-col items-center py-4">
+      <h2 class="text-lg">Follow us</h2>
+      <span class="px-10 text-xl"><a href="https://www.facebook.com/" target="_blank"><i
+            class="fa-brands fa-facebook cursor-pointer"></i></a> <a href="https://www.youtube.com/" target="_blank"><i
+            class="fa-brands fa-youtube"></i></a> <a href="https://www.instagram.com/" target="_blank"><i
+            class="fa-brands fa-instagram"></i></a></span>
+    </div>
+  </footer>
+  <script src="./js/script.js"></script>
+</body>
+</html>
